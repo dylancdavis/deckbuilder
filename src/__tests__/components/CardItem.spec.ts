@@ -32,4 +32,10 @@ describe('CardItem', () => {
     expect(wrapper.find('.card-attack').text()).toBe('0')
     expect(wrapper.find('.card-defense').text()).toBe('0')
   })
+
+  it('renders an icon as an svg', () => {
+    const wrapper = mount(CardItem, { props: { card: score } })
+    expect(wrapper.find('.card-image svg').exists()).toBe(true)
+    expect(wrapper.find('.card-image img').exists()).toBe(false)
+  })
 })

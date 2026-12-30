@@ -26,6 +26,7 @@ const baseRules: RulesCard = {
   name: 'Example Rules',
   type: 'rules',
   art: {
+    kind: 'icon',
     gradient: ['#4b4b4b', '#9e9e9e'],
     image: 'scarab',
   },
@@ -59,6 +60,7 @@ const rulesWithAddedCards: RulesCard = {
   name: 'Example Rules',
   type: 'rules',
   art: {
+    kind: 'icon',
     gradient: ['#4b4b4b', '#9e9e9e'],
     image: 'scarab',
   },

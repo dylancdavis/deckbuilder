@@ -7,7 +7,7 @@ import LightningSvg from './LightningSvg.vue'
 import ScarabSvg from './ScarabSvg.vue'
 import SplitArrowsSvg from './SplitArrowsSvg.vue'
 import SpikesSvg from './SpikesSvg.vue'
-import type { Card, CardArtId, PlayableCard, RulesCard } from '@/utils/cards'
+import type { Card, CardIconId, IllustrationId, PlayableCard, RulesCard } from '@/utils/cards'
 import { useTilt, type TiltOptions } from '@/composables/useTilt'
 
 interface Props {
@@ -36,9 +36,9 @@ function isPlayableCard(card: Card): card is PlayableCard {
 }
 
 const defaultGradient: [string, string] = ['#1077d2', '#093153ff']
-const defaultImage: CardArtId = 'scarab'
+const defaultIcon: CardIconId = 'scarab'
 
-const cardImages: Record<CardArtId, Component> = {
+const cardIcons: Record<CardIconId, Component> = {
   'card-draw': CardDrawSvg,
   'crossed-swords': CrossedSwordsSvg,
   lightning: LightningSvg,
@@ -46,6 +46,8 @@ const cardImages: Record<CardArtId, Component> = {
   'split-arrows': SplitArrowsSvg,
   spikes: SpikesSvg,
 }
+
+const illustrationUrls: Record<IllustrationId, string> = {}
 
 const cardStyle = computed(() => {
   const gradient = props.card.art?.gradient ?? defaultGradient
@@ -55,17 +57,24 @@ const cardStyle = computed(() => {
   }
 })
 
-const cardImageComponent = computed(() => {
-  const imageId = props.card.art?.image ?? defaultImage
-  return cardImages[imageId] ?? ScarabSvg
+const illustrationUrl = computed(() => {
+  const art = props.card.art
+  return art?.kind === 'illustration' ? illustrationUrls[art.image] : undefined
 })
+
+const iconArt = computed(() => {
+  const art = props.card.art
+  return art?.kind === 'icon' ? art : undefined
+})
+
+const cardIconComponent = computed(() => cardIcons[iconArt.value?.image ?? defaultIcon])
 
 const svgProps = computed(() => ({
   cardId: props.card.id,
-  fillGradient: props.card.art?.fillGradient,
-  borderColor: props.card.art?.borderColor ?? '#000',
-  borderWidth: props.card.art?.borderWidth ?? 2,
-  shadow: props.card.art?.shadow ?? true,
+  fillGradient: iconArt.value?.fillGradient,
+  borderColor: iconArt.value?.borderColor ?? '#000',
+  borderWidth: iconArt.value?.borderWidth ?? 2,
+  shadow: iconArt.value?.shadow ?? true,
 }))
 </script>
 
@@ -103,7 +112,14 @@ const svgProps = computed(() => ({
         </div>
         <template v-else>
           <div class="card-image">
-            <component :is="cardImageComponent" v-bind="svgProps" />
+            <img
+              v-if="illustrationUrl"
+              class="card-illustration"
+              :src="illustrationUrl"
+              alt=""
+              draggable="false"
+            />
+            <component v-else :is="cardIconComponent" v-bind="svgProps" />
           </div>
           <div v-if="isPlayableCard(card)" class="card-description">{{ card.description }}</div>
         </template>

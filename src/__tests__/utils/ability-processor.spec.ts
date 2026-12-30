@@ -37,7 +37,7 @@ const CARD: CardInstance = {
   description: 'A test card',
   cost: 0,
   abilities: [],
-  art: { gradient: ['#000', '#fff'], image: 'scarab' },
+  art: { kind: 'icon', gradient: ['#000', '#fff'], image: 'scarab' },
   instanceId: 'card-1',
 }
 
@@ -72,7 +72,7 @@ function createCard(overrides: Partial<PlayableCard> & { instanceId: string }): 
     description: 'A test card',
     cost: 0,
     abilities: [],
-    art: { gradient: ['#000', '#fff'], image: 'scarab' },
+    art: { kind: 'icon', gradient: ['#000', '#fff'], image: 'scarab' },
     ...overrides,
   } as CardInstance
 }

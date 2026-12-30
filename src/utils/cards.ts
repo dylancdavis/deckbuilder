@@ -80,7 +80,7 @@ export const coreGameFlowAbilities: Ability[] = [
   },
 ]
 
-export type CardArtId =
+export type CardIconId =
   | 'card-draw'
   | 'crossed-swords'
   | 'lightning'
@@ -88,16 +88,32 @@ export type CardArtId =
   | 'spikes'
   | 'split-arrows'
 
-export interface CardArt {
+/** No illustrations yet: add an id here and its image in CardItem.vue */
+export type IllustrationId = never
+
+interface BaseArt {
   /** Card background gradient, ordered [top-left, bottom-right]. */
   gradient: [string, string]
-  image: CardArtId
+}
+
+/** A single-shape icon, drawn as an SVG component and styled per card. */
+export interface IconArt extends BaseArt {
+  kind: 'icon'
+  image: CardIconId
   /** Icon fill gradient, ordered [top, bottom]. */
   fillGradient?: [string, string]
   borderColor?: string
   borderWidth?: number
   shadow?: boolean
 }
+
+/** A transparent image exported by db-vect, with its outline and shadow baked in. */
+export interface IllustrationArt extends BaseArt {
+  kind: 'illustration'
+  image: IllustrationId
+}
+
+export type CardArt = IconArt | IllustrationArt
 
 export interface Card {
   id: CardID
@@ -172,6 +188,7 @@ export const score: PlayableCard = {
   cost: 0,
   tags: ['basic'],
   art: {
+    kind: 'icon',
     gradient: ['#1077d2', '#093153ff'],
     image: 'scarab',
   },
@@ -206,6 +223,7 @@ export const collectBasic: PlayableCard = {
   cost: 2,
   tags: ['basic'],
   art: {
+    kind: 'icon',
     gradient: ['#ff6ec7', '#3d1472'],
     image: 'scarab',
   },
@@ -216,6 +234,7 @@ export const starterRules: RulesCard = {
   id: 'starter-rules',
   name: 'Starter Rules',
   art: {
+    kind: 'icon',
     gradient: ['#9e9e9e', '#4b4b4b'],
     image: 'scarab',
   },
@@ -274,6 +293,7 @@ export const dualScore: PlayableCard = {
   cost: 4,
   tags: ['basic'],
   art: {
+    kind: 'icon',
     gradient: ['#2a5298', '#1e3c72'],
     image: 'lightning',
   },
@@ -307,6 +327,7 @@ export const saveReward: PlayableCard = {
   cost: 4,
   tags: ['basic'],
   art: {
+    kind: 'icon',
     gradient: ['#6c5b7b', '#355c7d'],
     image: 'scarab',
   },
@@ -335,6 +356,7 @@ export const zeroReward: PlayableCard = {
   cost: 4,
   tags: ['basic'],
   art: {
+    kind: 'icon',
     gradient: ['#734b6d', '#42275a'],
     image: 'scarab',
   },
@@ -363,6 +385,7 @@ export const pointReset: PlayableCard = {
   cost: 6,
   tags: ['basic'],
   art: {
+    kind: 'icon',
     gradient: ['#71b280', '#134e5e'],
     image: 'scarab',
   },
@@ -391,6 +414,7 @@ export const pointMultiply: PlayableCard = {
   cost: 0,
   tags: ['basic'],
   art: {
+    kind: 'icon',
     gradient: ['#ffb88c', '#de6262'],
     image: 'lightning',
   },
@@ -429,6 +453,7 @@ export const scoreSurge: PlayableCard = {
   cost: 10,
   tags: ['basic'],
   art: {
+    kind: 'icon',
     gradient: ['#b06ab3', '#4568dc'],
     image: 'lightning',
   },
@@ -461,6 +486,7 @@ export const scoreSynergy: PlayableCard = {
   cost: 10,
   tags: ['basic'],
   art: {
+    kind: 'icon',
     gradient: ['#d38312', '#a83279'],
     image: 'scarab',
   },
@@ -497,6 +523,7 @@ export const pointLoan: PlayableCard = {
   cost: 10,
   tags: ['basic'],
   art: {
+    kind: 'icon',
     gradient: ['#fc4a1a', '#f7b733'],
     image: 'scarab',
   },
@@ -517,6 +544,7 @@ export const debt: PlayableCard = {
   cost: 0,
   tags: [],
   art: {
+    kind: 'icon',
     gradient: ['#d7dde8', '#757f9a'],
     image: 'scarab',
   },
@@ -541,6 +569,7 @@ export const lastResort: PlayableCard = {
   cost: 12,
   tags: ['basic'],
   art: {
+    kind: 'icon',
     gradient: ['#243b55', '#141e30'],
     image: 'lightning',
   },
@@ -557,6 +586,7 @@ export const basicEntity: PlayableCard = {
   cost: 2,
   tags: ['basic', 'entity'],
   art: {
+    kind: 'icon',
     gradient: ['#0f2027', '#2c5364'],
     image: 'scarab',
   },
@@ -573,6 +603,7 @@ export const targetDummy: PlayableCard = {
   cost: 1,
   tags: ['test', 'entity'],
   art: {
+    kind: 'icon',
     gradient: ['#2c3e50', '#bdc3c7'],
     image: 'scarab',
   },
@@ -597,6 +628,7 @@ export const striker: PlayableCard = {
   cost: 2,
   tags: ['test', 'entity'],
   art: {
+    kind: 'icon',
     gradient: ['#c8d4dc', '#ffffff'],
     image: 'lightning',
     fillGradient: ['#ff8c00', '#8b0000'],
@@ -618,6 +650,7 @@ export const basicStriker: PlayableCard = {
   cost: 1,
   tags: ['basic', 'entity'],
   art: {
+    kind: 'icon',
     gradient: ['#ba211c', '#e95c20'],
     image: 'crossed-swords',
     fillGradient: ['#e8eef2', '#8fa3b0'],
@@ -649,6 +682,7 @@ export const thornDummy: PlayableCard = {
   cost: 1,
   tags: ['test', 'entity'],
   art: {
+    kind: 'icon',
     gradient: ['#c8d4dc', '#ffffff'],
     image: 'spikes',
     fillGradient: ['#7ba05b', '#355c3a'],
@@ -663,6 +697,7 @@ export const testRules: RulesCard = {
   id: 'test-rules',
   name: 'Test Rules',
   art: {
+    kind: 'icon',
     gradient: ['#00ff00', '#ff0000'],
     image: 'lightning',
   },
@@ -723,6 +758,7 @@ export const discardTestRules: RulesCard = {
   id: 'discard-test-rules',
   name: 'Discard Test Rules',
   art: {
+    kind: 'icon',
     gradient: ['#9e9e9e', '#4b4b4b'],
     image: 'scarab',
   },
@@ -774,6 +810,7 @@ export const moveTestRules: RulesCard = {
   id: 'move-test-rules',
   name: 'Move Test Rules',
   art: {
+    kind: 'icon',
     gradient: ['#9e9e9e', '#4b4b4b'],
     image: 'scarab',
   },
@@ -821,6 +858,7 @@ export const choiceTestRules: RulesCard = {
   id: 'choice-test-rules',
   name: 'Choice Test Rules',
   art: {
+    kind: 'icon',
     gradient: ['#9e9e9e', '#4b4b4b'],
     image: 'lightning',
   },
@@ -870,6 +908,7 @@ export const attackTestRules: RulesCard = {
   id: 'attack-test-rules',
   name: 'Attack Test Rules',
   art: {
+    kind: 'icon',
     gradient: ['#2c3e50', '#8b0000'],
     image: 'lightning',
   },
@@ -946,6 +985,7 @@ export const doubleChoice: PlayableCard = {
   cost: 0,
   tags: ['test'],
   art: {
+    kind: 'icon',
     gradient: ['#feca57', '#ff6b6b'],
     image: 'split-arrows',
   },
@@ -979,6 +1019,7 @@ export const choiceDraw: PlayableCard = {
   cost: 0,
   tags: ['test'],
   art: {
+    kind: 'icon',
     gradient: ['#0abde3', '#48dbfb'],
     image: 'split-arrows',
   },
@@ -1011,6 +1052,7 @@ export const drawWatcher: PlayableCard = {
   cost: 0,
   tags: ['test'],
   art: {
+    kind: 'icon',
     gradient: ['#341f97', '#5f27cd'],
     image: 'scarab',
   },
@@ -1032,6 +1074,7 @@ export const drawBonus: PlayableCard = {
   cost: 0,
   tags: ['test'],
   art: {
+    kind: 'icon',
     gradient: ['#1dd1a1', '#10ac84'],
     image: 'scarab',
   },
@@ -1053,6 +1096,7 @@ export const luckyDraw: PlayableCard = {
   cost: 0,
   tags: ['test'],
   art: {
+    kind: 'icon',
     gradient: ['#f12711', '#f5af19'],
     image: 'lightning',
   },
@@ -1081,6 +1125,7 @@ export const pointDraw: PlayableCard = {
   cost: 0,
   tags: ['test'],
   art: {
+    kind: 'icon',
     gradient: ['#764ba2', '#667eea'],
     image: 'lightning',
   },
@@ -1102,6 +1147,7 @@ export const drawBonusPlus: PlayableCard = {
   cost: 0,
   tags: ['test'],
   art: {
+    kind: 'icon',
     gradient: ['#38ef7d', '#11998e'],
     image: 'scarab',
   },
@@ -1125,6 +1171,7 @@ export const handBoardDiscard: PlayableCard = {
   cost: 0,
   tags: ['test'],
   art: {
+    kind: 'icon',
     gradient: ['#9e9e9e', '#4b4b4b'],
     image: 'scarab',
   },
@@ -1145,6 +1192,7 @@ export const handToBoard: PlayableCard = {
   cost: 0,
   tags: ['test'],
   art: {
+    kind: 'icon',
     gradient: ['#9e9e9e', '#4b4b4b'],
     image: 'scarab',
   },
@@ -1206,6 +1254,7 @@ export const choiceAddChoice: PlayableCard = {
   cost: 0,
   tags: ['test'],
   art: {
+    kind: 'icon',
     gradient: ['#9e9e9e', '#4b4b4b'],
     image: 'split-arrows',
   },

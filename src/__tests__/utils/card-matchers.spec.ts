@@ -12,6 +12,7 @@ function createTestCard(overrides: Partial<PlayableCard> = {}): PlayableCard {
     cost: 5,
     abilities: {},
     art: {
+      kind: 'icon',
       gradient: ['#000', '#fff'],
       image: 'scarab',
     },
