@@ -117,6 +117,16 @@
   --title-shadow-color: #00000080;
 }
 
+/* Entities: a ribbon across each bottom corner of the face, filled out to the corner */
+.card-entity .card-background {
+  --ribbon-color: #333;
+  --ribbon-size: calc(var(--card-width) * 42 / 250);
+  background:
+    linear-gradient(45deg, var(--ribbon-color) var(--ribbon-size), transparent 0),
+    linear-gradient(-45deg, var(--ribbon-color) var(--ribbon-size), transparent 0),
+    linear-gradient(#ccc, #919191);
+}
+
 .card-name {
   font-weight: bold;
   padding: calc(var(--card-width) * 7 / 250);

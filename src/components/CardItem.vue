@@ -7,7 +7,14 @@ import LightningSvg from './LightningSvg.vue'
 import ScarabSvg from './ScarabSvg.vue'
 import SplitArrowsSvg from './SplitArrowsSvg.vue'
 import SpikesSvg from './SpikesSvg.vue'
-import type { Card, CardIconId, IllustrationId, PlayableCard, RulesCard } from '@/utils/cards'
+import {
+  isEntity,
+  type Card,
+  type CardIconId,
+  type IllustrationId,
+  type PlayableCard,
+  type RulesCard,
+} from '@/utils/cards'
 import { useTilt, type TiltOptions } from '@/composables/useTilt'
 
 interface Props {
@@ -79,7 +86,11 @@ const svgProps = computed(() => ({
 </script>
 
 <template>
-  <div ref="cardRef" class="card-container" :style="cardStyle">
+  <div
+    ref="cardRef"
+    :class="['card-container', { 'card-entity': isPlayableCard(card) && isEntity(card) }]"
+    :style="cardStyle"
+  >
     <div class="card-background">
       <div class="card-name">{{ card.name }}</div>
       <div class="card-content">

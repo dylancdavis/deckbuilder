@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import { mount } from '@vue/test-utils'
 import CardItem from '../../components/CardItem.vue'
-import { score } from '../../utils/cards'
+import { basicEntity, score } from '../../utils/cards'
 
 describe('CardItem', () => {
   it('does not render attack/defense when undefined', () => {
@@ -31,6 +31,13 @@ describe('CardItem', () => {
     })
     expect(wrapper.find('.card-attack').text()).toBe('0')
     expect(wrapper.find('.card-defense').text()).toBe('0')
+  })
+
+  it('marks entities, and only entities, for the bottom ribbon', () => {
+    const entity = mount(CardItem, { props: { card: basicEntity } })
+    const action = mount(CardItem, { props: { card: score } })
+    expect(entity.classes()).toContain('card-entity')
+    expect(action.classes()).not.toContain('card-entity')
   })
 
   it('renders an icon as an svg', () => {
