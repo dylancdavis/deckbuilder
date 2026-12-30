@@ -1,7 +1,5 @@
 # CLAUDE.md
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
-
 ## Commits
 
 Make **atomic commits**: one logical change per commit.
@@ -14,33 +12,7 @@ Prefer **test-first development**: write or update tests to define expected beha
 Tests may be committed even if failing — they document intent and guide later fixes.  
 Always verify changes by running tests before committing.
 
-## Commands
-
-### Code Quality
-
-- `npm run lint` - Run ESLint with auto-fix
-- `npm run format` - Format code with Prettier
-- `npm run type-check` - Run TypeScript type checking with vue-tsc
-
-### Testing
-
-- `npm test` - Run unit tests with Vitest
-- Test files are located in `src/__tests__/` with `.spec.ts` extension
-
 ## Architecture
-
-This is a Vue 3 + TypeScript deckbuilding game built with Vite. The application uses a single-page architecture with dynamic component rendering.
-
-### Directory Structure
-
-- `src/components/` - Vue components
-- `src/composables/` - Reusable composition functions
-- `src/stores/` - Pinia state management
-- `src/utils/` - Game logic utilities
-- `src/assets/css/` - Stylesheets organized by feature
-- `src/__tests__/` - Unit tests
-- `src/stories/` - Storybook stories
-- `src/constants.ts` - Starting deck and game configuration
 
 ### Core Structure
 
@@ -90,8 +62,6 @@ phased — `findMatchingInterrupt` returns the first match by precedence, not a 
 2. Player can start a run with a selected deck (transitions to run view)
 3. During runs, players draw cards, play cards, gain resources, and collect new cards
 4. Runs end based on rules card conditions, returning to collection view
-
-**Configuration**: Uses path alias `@` for `./src` directory
 
 ## Additional Instructions
 
