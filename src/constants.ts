@@ -64,6 +64,8 @@ const testCollectionCards: Counter<CardID> = {
   striker: 4,
   'thorn-dummy': 4,
   'basic-striker': 4,
+  squirrel: 4,
+  parakeet: 4,
 }
 
 export const presetSaves = {

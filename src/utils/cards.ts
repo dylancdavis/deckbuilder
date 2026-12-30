@@ -88,8 +88,7 @@ export type CardIconId =
   | 'spikes'
   | 'split-arrows'
 
-/** No illustrations yet: add an id here and its image in CardItem.vue */
-export type IllustrationId = never
+export type IllustrationId = 'parakeet' | 'squirrel'
 
 /** A single-shape icon, drawn as an SVG component and styled per card. */
 export interface IconArt {
@@ -703,6 +702,40 @@ export const thornDummy: PlayableCard = {
   },
 }
 
+export const squirrel: PlayableCard = {
+  type: 'playable',
+  id: 'squirrel',
+  name: 'Squirrel',
+  description: '',
+  attack: 1,
+  defense: 1,
+  abilities: [],
+  cost: 1,
+  tags: ['test', 'entity'],
+  art: {
+    kind: 'illustration',
+    image: 'squirrel',
+    background: { type: 'photo', blur: 1 },
+  },
+}
+
+export const parakeet: PlayableCard = {
+  type: 'playable',
+  id: 'parakeet',
+  name: 'Parakeet',
+  description: '',
+  attack: 1,
+  defense: 1,
+  abilities: [],
+  cost: 1,
+  tags: ['test', 'entity'],
+  art: {
+    kind: 'illustration',
+    image: 'parakeet',
+    background: { type: 'photo' },
+  },
+}
+
 // Test rules card with no limits for manual testing
 export const testRules: RulesCard = {
   type: 'rules',
@@ -1301,6 +1334,8 @@ export const playableCards = {
   striker: striker,
   'thorn-dummy': thornDummy,
   'basic-striker': basicStriker,
+  squirrel: squirrel,
+  parakeet: parakeet,
 } as const
 
 export const cards = { ...rulesCards, ...playableCards }

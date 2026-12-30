@@ -1,7 +1,12 @@
 import { describe, it, expect } from 'vitest'
 import { mount } from '@vue/test-utils'
 import CardItem from '../../components/CardItem.vue'
-import { basicEntity, score } from '../../utils/cards'
+import { basicEntity, score, type IllustrationBackground } from '../../utils/cards'
+
+const mountIllustration = (background: IllustrationBackground) =>
+  mount(CardItem, {
+    props: { card: { ...score, art: { kind: 'illustration', image: 'squirrel', background } } },
+  })
 
 describe('CardItem', () => {
   it('does not render attack/defense when undefined', () => {
@@ -44,5 +49,25 @@ describe('CardItem', () => {
     const wrapper = mount(CardItem, { props: { card: score } })
     expect(wrapper.find('.card-image svg').exists()).toBe(true)
     expect(wrapper.find('.card-image img').exists()).toBe(false)
+  })
+
+  it('renders an illustration over its photo, blurred as the card asks', () => {
+    const wrapper = mountIllustration({ type: 'photo', blur: 3 })
+    expect(wrapper.find('img.card-illustration').attributes('src')).toContain('squirrel.webp')
+    expect(wrapper.find('.card-photo img').attributes('src')).toContain('squirrel-photo.webp')
+    expect(wrapper.find('.card-photo').attributes('style')).toContain('--card-photo-blur: 3')
+    expect(wrapper.find('.card-image svg').exists()).toBe(false)
+  })
+
+  it('leaves the photo sharp by default', () => {
+    const wrapper = mountIllustration({ type: 'photo' })
+    expect(wrapper.find('.card-photo').attributes('style')).toContain('--card-photo-blur: 0')
+  })
+
+  it('renders an illustration on a gradient without its photo', () => {
+    const wrapper = mountIllustration({ type: 'gradient', gradient: ['#111111', '#222222'] })
+    expect(wrapper.find('img.card-illustration').exists()).toBe(true)
+    expect(wrapper.find('.card-photo').exists()).toBe(false)
+    expect(wrapper.attributes('style')).toContain('--card-gradient-start: #111111')
   })
 })

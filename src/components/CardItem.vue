@@ -7,6 +7,10 @@ import LightningSvg from './LightningSvg.vue'
 import ScarabSvg from './ScarabSvg.vue'
 import SplitArrowsSvg from './SplitArrowsSvg.vue'
 import SpikesSvg from './SpikesSvg.vue'
+import parakeetUrl from '@/assets/illustrations/parakeet.webp'
+import parakeetPhotoUrl from '@/assets/illustrations/parakeet-photo.webp'
+import squirrelUrl from '@/assets/illustrations/squirrel.webp'
+import squirrelPhotoUrl from '@/assets/illustrations/squirrel-photo.webp'
 import {
   isEntity,
   type Card,
@@ -60,7 +64,10 @@ interface IllustrationImages {
   photo: string
 }
 
-const illustrations: Record<IllustrationId, IllustrationImages> = {}
+const illustrations: Record<IllustrationId, IllustrationImages> = {
+  parakeet: { art: parakeetUrl, photo: parakeetPhotoUrl },
+  squirrel: { art: squirrelUrl, photo: squirrelPhotoUrl },
+}
 
 const illustration = computed<IllustrationImages | undefined>(() => {
   const art = props.card.art
