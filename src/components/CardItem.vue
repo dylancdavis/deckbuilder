@@ -54,24 +54,46 @@ const cardIcons: Record<CardIconId, Component> = {
   spikes: SpikesSvg,
 }
 
-const illustrationUrls: Record<IllustrationId, string> = {}
+/** The art is transparent around its subjects, and lines up with the photo behind it */
+interface IllustrationImages {
+  art: string
+  photo: string
+}
 
-const cardStyle = computed(() => {
-  const gradient = props.card.art?.gradient ?? defaultGradient
-  return {
-    '--card-gradient-start': gradient[0],
-    '--card-gradient-end': gradient[1],
-  }
-})
+const illustrations: Record<IllustrationId, IllustrationImages> = {}
 
-const illustrationUrl = computed(() => {
+const illustration = computed<IllustrationImages | undefined>(() => {
   const art = props.card.art
-  return art?.kind === 'illustration' ? illustrationUrls[art.image] : undefined
+  return art?.kind === 'illustration' ? illustrations[art.image] : undefined
 })
 
 const iconArt = computed(() => {
   const art = props.card.art
   return art?.kind === 'icon' ? art : undefined
+})
+
+/** The photo behind an illustration, if its background is one */
+const photo = computed(() => {
+  const art = props.card.art
+  if (art?.kind !== 'illustration' || art.background.type !== 'photo') return undefined
+  return { url: illustration.value?.photo, blur: art.background.blur ?? 0 }
+})
+
+const cardGradient = computed(() => {
+  const art = props.card.art
+  if (art?.kind === 'icon') return art.gradient
+  if (art?.kind === 'illustration' && art.background.type === 'gradient') {
+    return art.background.gradient
+  }
+  return defaultGradient
+})
+
+const cardStyle = computed(() => {
+  const gradient = cardGradient.value
+  return {
+    '--card-gradient-start': gradient[0],
+    '--card-gradient-end': gradient[1],
+  }
 })
 
 const cardIconComponent = computed(() => cardIcons[iconArt.value?.image ?? defaultIcon])
@@ -123,10 +145,13 @@ const svgProps = computed(() => ({
         </div>
         <template v-else>
           <div class="card-image">
+            <div v-if="photo" class="card-photo" :style="{ '--card-photo-blur': photo.blur }">
+              <img :src="photo.url" alt="" draggable="false" />
+            </div>
             <img
-              v-if="illustrationUrl"
+              v-if="illustration"
               class="card-illustration"
-              :src="illustrationUrl"
+              :src="illustration.art"
               alt=""
               draggable="false"
             />

@@ -164,7 +164,7 @@
      so the bands they form sit perpendicular to it and span the whole face.
      First layer is the bright pair across the top-left and bottom-right corners,
      second is three subtler dark rays filling the middle, parallel to the pair. */
-  background:
+  --card-streaks:
     linear-gradient(
       135deg,
       rgba(255, 255, 255, 0) 6%,
@@ -185,8 +185,37 @@
       rgba(0, 0, 0, 0) 58%,
       rgba(0, 0, 0, 0.05) 64%,
       rgba(0, 0, 0, 0) 70%
-    ),
+    );
+  background:
+    var(--card-streaks),
     linear-gradient(135deg, var(--card-gradient-start) 0%, var(--card-gradient-end) 100%);
+}
+
+/* The photo behind an illustration, with the streaks redrawn over it */
+.card-photo {
+  --blur: calc(var(--card-width) * var(--card-photo-blur, 0) / 250);
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: calc(var(--card-width) * 15 / 250);
+}
+
+/* Blurring fades an image out at its edges, so it's enlarged to push them out of view */
+.card-photo img {
+  position: absolute;
+  inset: calc(var(--blur) * -2);
+  width: calc(100% + var(--blur) * 4);
+  height: calc(100% + var(--blur) * 4);
+  max-width: none;
+  object-fit: cover;
+  filter: blur(var(--blur));
+}
+
+.card-photo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--card-streaks);
 }
 
 /* Fills the art window; out of the flow so the image's own size never changes the layout */

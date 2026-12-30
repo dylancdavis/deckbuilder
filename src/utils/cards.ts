@@ -91,14 +91,11 @@ export type CardIconId =
 /** No illustrations yet: add an id here and its image in CardItem.vue */
 export type IllustrationId = never
 
-interface BaseArt {
+/** A single-shape icon, drawn as an SVG component and styled per card. */
+export interface IconArt {
+  kind: 'icon'
   /** Card background gradient, ordered [top-left, bottom-right]. */
   gradient: [string, string]
-}
-
-/** A single-shape icon, drawn as an SVG component and styled per card. */
-export interface IconArt extends BaseArt {
-  kind: 'icon'
   image: CardIconId
   /** Icon fill gradient, ordered [top, bottom]. */
   fillGradient?: [string, string]
@@ -107,10 +104,25 @@ export interface IconArt extends BaseArt {
   shadow?: boolean
 }
 
-/** A transparent image exported by db-vect, with its outline and shadow baked in. */
-export interface IllustrationArt extends BaseArt {
+/** What shows behind an illustration's subjects, under the light streaks. */
+export type IllustrationBackground =
+  | {
+      /** The photo the illustration was traced from */
+      type: 'photo'
+      /** Blur radius, in units of a 250-wide card. Defaults to 0 (sharp). */
+      blur?: number
+    }
+  | {
+      /** No photo: a plain card gradient, ordered [top-left, bottom-right] */
+      type: 'gradient'
+      gradient: [string, string]
+    }
+
+/** An illustration traced from a photo, both exported by db-vect. */
+export interface IllustrationArt {
   kind: 'illustration'
   image: IllustrationId
+  background: IllustrationBackground
 }
 
 export type CardArt = IconArt | IllustrationArt
